@@ -1,37 +1,37 @@
 /**
  * =============================================================================
- * A MARCA DO BOT — o arquivo que um fork edita primeiro.
+ * THE BOT'S BRAND — the first file a fork edits.
  * =============================================================================
  *
- * Este é o único lugar do código que nomeia e colore o bot. Trocar os valores
- * abaixo e substituir duas imagens deixa o bot inteiro com a sua marca, sem
- * procurar string solta em comando ou embed.
+ * This is the only place in the code that names and colors the bot. Changing
+ * the values below and replacing two images puts your brand on the whole bot,
+ * with no stray strings to hunt down in a command or an embed.
  *
- * Tudo aqui pode ser sobreposto por variável de ambiente, sem editar arquivo:
- * é o que permite rodar a MESMA imagem para clientes diferentes, cada um com
- * o seu `.env`. O arquivo é o padrão; o ambiente vence.
+ * Everything here can be overridden by an environment variable, without
+ * editing a file: that's what lets the SAME image run for different clients,
+ * each with its own `.env`. The file is the default; the environment wins.
  *
  * -----------------------------------------------------------------------------
- * COMO TROCAR A MARCA
+ * HOW TO SWAP THE BRAND
  * -----------------------------------------------------------------------------
  *
- * 1. Edite `NOME` e `CORES` abaixo — ou defina `BRAND_NAME` e `BRAND_COLOR`
- *    no `.env`, que é o caminho recomendado para um cliente novo.
+ * 1. Edit `NOME` and `CORES` below — or set `BRAND_NAME` and `BRAND_COLOR`
+ *    in `.env`, which is the recommended path for a new client.
  *
- * 2. Substitua os dois arquivos em `assets/`, mantendo os nomes:
+ * 2. Replace the two files in `assets/`, keeping the names:
  *
- *      assets/logo.webp     o símbolo, usado como thumbnail dos embeds
- *      assets/banner.webp   a arte larga do README
+ *      assets/logo.webp     the mark, used as the embed thumbnail
+ *      assets/banner.webp   the wide README artwork
  *
- *    Prefere outros nomes? Troque também os caminhos em `ARQUIVOS`.
+ *    Prefer different names? Change the paths in `ARQUIVOS` too.
  *
- * 3. `npm run check` — valida que as cores são hexadecimais válidos e que os
- *    arquivos referenciados existem.
+ * 3. `npm run check` — validates that the colors are valid hexadecimal and
+ *    that the referenced files exist.
  *
- * Depois disso, `grep -ri nerdresolve src/` deve achar apenas este arquivo.
+ * After that, `grep -ri nerdresolve src/` should only find this file.
  */
 
-/** Lê uma cor do ambiente, aceitando `#7C3AED` ou `7C3AED`. */
+/** Reads a color from the environment, accepting `#7C3AED` or `7C3AED`. */
 function corDoAmbiente(chave, padrao) {
     const bruto = process.env[chave]?.trim();
     if (!bruto) return padrao;
@@ -44,34 +44,34 @@ function corDoAmbiente(chave, padrao) {
     return Number.parseInt(hex, 16);
 }
 
-/** Nome do bot. Aparece no rodapé de todo embed e no /help. */
+/** The bot's name. Shows up in every embed footer and in /help. */
 export const NOME = process.env.BRAND_NAME?.trim() || 'NerdBot';
 
-/** Endereço do projeto. Usado no /help e no /status. */
+/** The project's address. Used in /help and /status. */
 export const SITE = process.env.BRAND_URL?.trim() || 'https://nerdresolve.com';
 
 /**
- * As quatro cores dos embeds, em hexadecimal.
+ * The four embed colors, in hexadecimal.
  *
- * `BRAND` é a cor da marca e responde pela maioria das respostas. As outras
- * três são semânticas: sucesso, aviso e erro. Mantêm significado em qualquer
- * marca, por isso só `BRAND` costuma mudar de cliente para cliente.
+ * `BRAND` is the brand color and carries most of the replies. The other three
+ * are semantic: success, warning and error. They keep their meaning under any
+ * brand, which is why only `BRAND` usually changes from client to client.
  */
 export const CORES = Object.freeze({
-    /** Violeta NerdResolve (--violet-500). A identidade padrão. */
+    /** NerdResolve violet (--violet-500). The default identity. */
     BRAND:   corDoAmbiente('BRAND_COLOR', 0x7C3AED),
-    /** Verde de confirmação. */
+    /** Confirmation green. */
     SUCCESS: corDoAmbiente('BRAND_COLOR_SUCCESS', 0x22C55E),
-    /** Âmbar de atenção. */
+    /** Attention amber. */
     WARNING: corDoAmbiente('BRAND_COLOR_WARNING', 0xF59E0B),
-    /** Vermelho de falha. */
+    /** Failure red. */
     ERROR:   corDoAmbiente('BRAND_COLOR_ERROR', 0xEF4444),
 });
 
-/** Onde as imagens da marca moram, a partir da raiz do projeto. */
+/** Where the brand images live, relative to the project root. */
 export const ARQUIVOS = Object.freeze({
-    /** O símbolo, usado como thumbnail dos embeds. */
+    /** The mark, used as the embed thumbnail. */
     logo:   process.env.BRAND_LOGO?.trim() || 'assets/logo.webp',
-    /** A arte larga do README. */
+    /** The wide README artwork. */
     banner: process.env.BRAND_BANNER?.trim() || 'assets/banner.webp',
 });

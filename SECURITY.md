@@ -1,27 +1,29 @@
-# Política de segurança
+# Security policy
 
-## Reportar uma vulnerabilidade
+## Reporting a vulnerability
 
-Escreva para **contact@nerdresolve.com**. Não abra issue pública para falha de
-segurança: a issue é visível para todo mundo antes de existir correção.
+Write to **contact@nerdresolve.com**. Don't open a public issue for a security
+flaw: the issue is visible to everyone before a fix exists.
 
-Responda o que puder sobre o que aconteceu, como reproduzir e qual o impacto.
-Retornamos o contato em até 5 dias úteis.
+Tell us what you can about what happened, how to reproduce it and what the
+impact is. We get back to you within 5 business days.
 
-## Segredos
+## Secrets
 
-Este repositório não contém credencial nenhuma, e `npm run check` falha o build
-se alguém commitar uma. O que é segredo mora no `.env`, que o `.gitignore`
-ignora; `.env.example` traz só os nomes das variáveis, todos vazios.
+This repository contains no credentials at all, and `npm run check` fails the
+build if anyone commits one. Anything secret lives in `.env`, which `.gitignore`
+ignores; `.env.example` carries only the variable names, all empty.
 
-Se você expôs um token por engano:
+If you exposed a token by mistake:
 
-1. **Revogue primeiro.** Em Discord Developer Portal → Bot → Reset Token.
-   Enquanto o token vive, quem o tem controla o bot; remover o commit não basta,
-   porque o GitHub guarda o objeto e bots varrem commits públicos em segundos.
-2. Depois limpe o histórico (`git filter-repo`) e force o push.
+1. **Revoke it first.** In the Discord Developer Portal → Bot → Reset Token.
+   While the token lives, whoever has it controls the bot; removing the commit
+   isn't enough, because GitHub keeps the object and bots sweep public commits
+   within seconds.
+2. Then clean the history (`git filter-repo`) and force push.
 
-## Escopo
+## Scope
 
-O bot pede as permissões mínimas para tocar áudio e responder comandos. Se
-encontrar algo que exija permissão além disso, é falha — nos conte.
+The bot asks for the minimum permissions needed to play audio and answer
+commands. If you find something that requires a permission beyond that, it's a
+bug — tell us.

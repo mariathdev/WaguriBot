@@ -1,9 +1,9 @@
 @echo off
 setlocal
 
-rem Sobe o NerdBot no Windows. Em Linux e macOS, use ./start.sh
+rem Starts NerdBot on Windows. On Linux and macOS, use ./start.sh
 rem
-rem Onde o Lavalink esta instalado. Sobreponha antes de chamar o script:
+rem Where Lavalink is installed. Override it before calling the script:
 rem     set LAVALINK_HOME=D:\Lavalink && start.bat
 if "%LAVALINK_HOME%"=="" set "LAVALINK_HOME=C:\Lavalink"
 

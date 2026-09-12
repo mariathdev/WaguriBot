@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sobe o NerdBot em Linux e macOS. O equivalente do start.bat no Windows.
+# Starts NerdBot on Linux and macOS. The equivalent of start.bat on Windows.
 set -euo pipefail
 cd "$(dirname "$0")"
 

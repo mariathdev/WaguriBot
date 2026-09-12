@@ -1,14 +1,14 @@
-# Lavalink, o servidor de áudio que o bot usa para tocar música.
+# Lavalink, the audio server the bot uses to play music.
 #
-# Sobe em qualquer sistema com Docker — é a alternativa portátil ao
-# `start.bat`, que baixa e roda o .jar à mão e só funciona no Windows.
+# Comes up on any system with Docker — it's the portable alternative to
+# `start.bat`, which runs the .jar by hand and only works on Windows.
 #
-#   docker compose up -d     sobe o Lavalink
-#   docker compose logs -f   acompanha
-#   docker compose down      derruba
+#   docker compose up -d     starts Lavalink
+#   docker compose logs -f   follows the logs
+#   docker compose down      tears it down
 #
-# A senha vem do `.env` (LAVALINK_SERVER_PASSWORD). O bot lê a mesma
-# em LAVALINK_PASSWORD: as duas precisam bater.
+# The password comes from `.env` (LAVALINK_SERVER_PASSWORD). The bot reads the
+# same one from LAVALINK_PASSWORD: the two have to match.
 
 services:
   lavalink:
@@ -16,14 +16,14 @@ services:
     container_name: nerdbot-lavalink
     restart: unless-stopped
     environment:
-      # O Lavalink lê o application.yml e resolve ${...} a partir do ambiente.
+      # Lavalink reads application.yml and resolves ${...} from the environment.
       LAVALINK_SERVER_PASSWORD: ${LAVALINK_SERVER_PASSWORD:-youshallnotpass}
       SERVER_PORT: 2333
     volumes:
       - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
       - lavalink-plugins:/opt/Lavalink/plugins
     ports:
-      - "127.0.0.1:2333:2333"   # só local: o Lavalink não deve ficar exposto
+      - "127.0.0.1:2333:2333"   # local only: Lavalink should never be exposed
     healthcheck:
       test: ["CMD-SHELL", "nc -z 127.0.0.1 2333 || exit 1"]
       interval: 10s

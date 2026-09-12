@@ -1,45 +1,45 @@
-# Contribuir
+# Contributing
 
-Obrigado pelo interesse. O projeto é pequeno e a barreira é baixa.
+Thanks for the interest. The project is small and the bar is low.
 
-## Rodar localmente
+## Running it locally
 
 ```bash
 git clone https://github.com/nerdresolve/NerdBot.git
 cd NerdBot
 npm install
-cp .env.example .env    # preencha DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
-docker compose up -d    # Lavalink, se for mexer em música
-npm run deploy          # registra os comandos no seu servidor de teste
+cp .env.example .env    # fill in DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
+docker compose up -d    # Lavalink, if you're touching music
+npm run deploy          # registers the commands on your test server
 npm start
 ```
 
-Você precisa de uma aplicação Discord própria para testar. É grátis:
+You need your own Discord application to test with. It's free:
 https://discord.com/developers/applications
 
-## Antes de abrir o PR
+## Before opening the PR
 
 ```bash
 npm run check
 ```
 
-Valida sintaxe, a marca e varre segredo em arquivo versionado. O CI roda o
-mesmo comando, então o que passa aqui passa lá.
+Validates syntax and the brand, and sweeps tracked files for secrets. CI runs
+the same command, so what passes here passes there.
 
-## O que ajuda a aceitar rápido
+## What gets a PR accepted quickly
 
-- **Um assunto por PR.** Correção e refatoração juntas são difíceis de revisar.
-- **Mensagem de commit no imperativo**, em inglês, como as que já existem:
-  `Add pagination to queue command`.
-- **Nada de credencial**, nem em exemplo, nem em teste, nem em captura de tela.
-- **Marca nova passa por `src/config/brand.js`.** Se precisou escrever
-  "NerdBot" dentro de um comando, provavelmente há um jeito melhor — o objetivo
-  é que um fork troque a marca num arquivo só.
+- **One subject per PR.** A fix and a refactor together are hard to review.
+- **Commit message in the imperative**, in English, like the ones already
+  there: `Add pagination to queue command`.
+- **No credentials**, not in an example, not in a test, not in a screenshot.
+- **A new brand goes through `src/config/brand.js`.** If you had to write
+  "NerdBot" inside a command, there's probably a better way — the goal is for a
+  fork to change the brand in a single file.
 
-## Estilo
+## Style
 
-O código segue o que já está lá: ESM, 4 espaços, sem ponto e vírgula opcional
-omitido. Não há linter configurado; imite o arquivo vizinho.
+The code follows what's already there: ESM, 4 spaces, no omitted optional
+semicolons. There's no linter configured; imitate the neighboring file.
 
-As mensagens que o bot mostra ao usuário são em inglês. A documentação é em
-português.
+The messages the bot shows to users are in English. The documentation is in
+English.
