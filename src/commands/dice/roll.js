@@ -33,7 +33,7 @@ export async function execute(interaction) {
     const { title, description, gif } = await buildRollPresentation(result);
 
     const embed = createEmbed({
-        color:       Colors.EMBERS_GOLD,
+        color:       Colors.BRAND,
         title,
         description,
         fields:      [{ name: 'Expression', value: `\`${expr}\``, inline: true }],

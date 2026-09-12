@@ -3,7 +3,7 @@ import { Colors, Bot } from '../config/constants.js';
 
 export function createEmbed(opts = {}) {
     const embed = new EmbedBuilder()
-        .setColor(opts.color ?? Colors.DRAGON_BLOOD)
+        .setColor(opts.color ?? Colors.BRAND)
         .setFooter({ text: opts.footer ?? Bot.FOOTER_TEXT })
         .setTimestamp();
 
@@ -16,17 +16,17 @@ export function createEmbed(opts = {}) {
 }
 
 export function successEmbed(opts = {}) {
-    return createEmbed({ ...opts, color: Colors.DRACO_GREEN, title: opts.title ?? 'Success' });
+    return createEmbed({ ...opts, color: Colors.SUCCESS, title: opts.title ?? 'Success' });
 }
 
 export function warningEmbed(opts = {}) {
-    return createEmbed({ ...opts, color: Colors.FYRE_ORANGE, title: opts.title ?? 'Warning' });
+    return createEmbed({ ...opts, color: Colors.WARNING, title: opts.title ?? 'Warning' });
 }
 
 export function errorEmbed(opts = {}) {
     return createEmbed({
         ...opts,
-        color: Colors.DRAGON_BLOOD,
+        color: Colors.ERROR,
         title: opts.title ?? 'Error',
         description: opts.description ?? 'An unexpected error occurred.',
     });

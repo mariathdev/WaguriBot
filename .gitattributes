@@ -1,0 +1,12 @@
+# Normaliza o final de linha no repositório: LF sempre.
+# Sem isto, quem clona no Windows devolve o arquivo inteiro como alterado.
+* text=auto eol=lf
+
+# O .bat precisa de CRLF: o cmd.exe não lê confiavelmente um .bat com LF.
+*.bat text eol=crlf
+
+# Binários, intocados.
+*.webp binary
+*.png  binary
+*.ico  binary
+*.jar  binary

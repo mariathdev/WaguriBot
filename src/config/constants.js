@@ -1,13 +1,14 @@
-export const Colors = {
-    DRAGON_BLOOD:   0x8B2500,
-    FYRE_ORANGE:    0xE66E1D,
-    EMBERS_GOLD:    0xF9A602,
-    DRACO_GREEN:    0x27E13E,
-};
+import { CORES, NOME } from './brand.js';
+
+/**
+ * Cores dos embeds. Vêm da marca (`brand.js`), que por sua vez aceita
+ * sobreposição por ambiente — trocar de cliente não passa por aqui.
+ */
+export const Colors = CORES;
 
 export const Bot = {
     VERSION:     '2.0.0',
-    FOOTER_TEXT: 'Red Dragon Bot',
+    FOOTER_TEXT: NOME,
 };
 
 export const Loop = {

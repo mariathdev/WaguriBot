@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from 'discord.js';
 import { createEmbed } from '../utils/embedBuilder.js';
-import { Colors } from '../config/constants.js';
+import { Colors, Bot } from '../config/constants.js';
 
 export const data = new SlashCommandBuilder()
     .setName('help')
@@ -16,9 +16,9 @@ export async function execute(interaction) {
     }));
 
     const embed = createEmbed({
-        title: 'Red Dragon -- Commands',
+        title: `${Bot.FOOTER_TEXT} -- Commands`,
         description: 'Available slash commands in this server.',
-        color: Colors.FYRE_ORANGE,
+        color: Colors.BRAND,
         fields,
     });
 

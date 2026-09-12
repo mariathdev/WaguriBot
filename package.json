@@ -1,7 +1,7 @@
 {
-  "name": "red-dragon-bot",
+  "name": "nerdbot",
   "version": "2.0.0",
-  "description": "Red Dragon -- Discord Bot",
+  "description": "NerdBot -- white-label Discord bot: music, RPG dice and server utilities",
   "main": "src/index.js",
   "type": "module",
   "scripts": {

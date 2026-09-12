@@ -19,7 +19,7 @@ export async function execute(interaction) {
 
     if (!result.entries.length) {
         const embed = createEmbed({
-            color: Colors.FYRE_ORANGE,
+            color: Colors.BRAND,
             title: 'Initiative -- Closed',
             description: 'Session ended with no participants.',
         });
@@ -33,7 +33,7 @@ export async function execute(interaction) {
     });
 
     const embed = createEmbed({
-        color: Colors.DRACO_GREEN,
+        color: Colors.SUCCESS,
         title: 'Initiative -- Turn Order',
         description: lines.join('\n'),
         fields: [

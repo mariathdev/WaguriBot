@@ -36,7 +36,7 @@ export async function execute(interaction) {
         startSession(channelId, userName);
 
         const embed = createEmbed({
-            color: Colors.FYRE_ORANGE,
+            color: Colors.BRAND,
             title: 'Initiative Tracker',
             description: `**${userName}** started an initiative session.\n\nEach player rolls with:\n\`/initiative d20+3\` or \`!initiative d20+5\`\n\nMax ${MAX_PARTICIPANTS} participants.\nUse \`/end\` or \`!end\` to close and display the turn order.`,
         });
@@ -87,7 +87,7 @@ export async function execute(interaction) {
         : `[${result.rolls.join(', ')}] = **${result.total}**`;
 
     const embed = createEmbed({
-        color: Colors.EMBERS_GOLD,
+        color: Colors.BRAND,
         title: 'Initiative Roll',
         description: `**${userName}** rolled initiative!\n${rollDetail}`,
         fields: [

@@ -110,7 +110,7 @@ async function handleSpotify(interaction, query) {
 
     await interaction.editReply({
         embeds: [createEmbed({
-            color: Colors.FYRE_ORANGE,
+            color: Colors.BRAND,
             title: `Loading ${typeLabel}`,
             description: `**${name}** - ${cappedTracks.length} tracks\nThis may take a moment...`,
             fields: [{ name: 'Requested by', value: interaction.user.username, inline: true }],
@@ -143,7 +143,7 @@ async function handleSpotify(interaction, query) {
 
     return interaction.followUp({
         embeds: [createEmbed({
-            color: Colors.DRACO_GREEN,
+            color: Colors.SUCCESS,
             title: `${typeLabel} loaded`,
             description: `**${name}** - ${added}/${cappedTracks.length} tracks added`,
             fields: [{ name: 'Requested by', value: interaction.user.username, inline: true }],
@@ -169,7 +169,7 @@ async function enqueueFirstResolvedTrack({ guildId, query, requester, fallbackTi
 
 function createQueuedTrackEmbed(title, requester) {
     return createEmbed({
-        color: Colors.FYRE_ORANGE,
+        color: Colors.BRAND,
         title: 'Added to queue',
         description: `**${title}**`,
         fields: [{ name: 'Requested by', value: requester, inline: true }],

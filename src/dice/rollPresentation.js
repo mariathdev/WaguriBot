@@ -1,3 +1,4 @@
+import { Bot } from '../config/constants.js';
 import { fetchGif } from '../utils/gifProvider.js';
 
 function formatRollValues(rolls, droppedIndexes = new Set()) {
@@ -16,7 +17,7 @@ function hasCriticalSuccess(result) {
 
 async function resolveRollFlavor(result) {
     if (result.type === 'multi') {
-        return { title: 'RedDragon Dice', gif: null };
+        return { title: `${Bot.FOOTER_TEXT} Dice`, gif: null };
     }
 
     if (hasCriticalFailure(result)) {
@@ -33,7 +34,7 @@ async function resolveRollFlavor(result) {
         };
     }
 
-    return { title: 'RedDragon Dice', gif: null };
+    return { title: `${Bot.FOOTER_TEXT} Dice`, gif: null };
 }
 
 function buildDescription(result) {

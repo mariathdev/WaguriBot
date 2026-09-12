@@ -4,6 +4,7 @@ import { logger } from './utils/logger.js';
 import { loadCommands } from './handlers/commandHandler.js';
 import { loadEvents } from './handlers/eventHandler.js';
 import { createLavalinkManager } from './music/playerManager.js';
+import { Bot } from './config/constants.js';
 
 try {
     await import('libsodium-wrappers');
@@ -80,7 +81,7 @@ boot().catch((err) => {
 });
 
 async function boot() {
-    logger.info('Boot', 'Starting Red Dragon Bot v2...');
+    logger.info('Boot', `Starting ${Bot.FOOTER_TEXT} v${Bot.VERSION}...`);
 
     await loadCommands(client);
     await loadEvents(client);

@@ -32,7 +32,7 @@ export async function execute(interaction) {
     ));
 
     const embed = createEmbed({
-        color: Colors.FYRE_ORANGE,
+        color: Colors.BRAND,
         title: 'Playback Queue',
         description: lines.join('\n') || 'No songs in queue.',
         fields: [

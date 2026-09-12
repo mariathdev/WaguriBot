@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-const DEFAULT_LAVALINK_PASSWORD = 'red-dragon';
+const DEFAULT_LAVALINK_PASSWORD = 'youshallnotpass';
 const lavalinkPort = process.env.LAVALINK_PORT
     ? Number.parseInt(process.env.LAVALINK_PORT, 10)
     : null;

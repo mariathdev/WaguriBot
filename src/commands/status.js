@@ -22,9 +22,9 @@ export async function execute(interaction) {
     const mem = process.memoryUsage();
 
     const embed = createEmbed({
-        title: 'Red Dragon -- Status',
-        description: 'Operational state of the dragon.',
-        color: Colors.DRACO_GREEN,
+        title: `${Bot.FOOTER_TEXT} -- Status`,
+        description: 'Operational state of the bot.',
+        color: Colors.SUCCESS,
         fields: [
             { name: 'Version',       value: `\`${Bot.VERSION}\``,                   inline: true },
             { name: 'Uptime',       value: `\`${formatUptime()}\``,                inline: true },

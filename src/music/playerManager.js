@@ -51,7 +51,7 @@ function registerLavalinkEvents(lavalink) {
         if (!channel) return;
 
         const embed = createEmbed({
-            color: Colors.DRACO_GREEN,
+            color: Colors.SUCCESS,
             title: 'Now Playing',
             description: `**${track.info.title}**`,
             fields: [
@@ -80,7 +80,7 @@ function registerLavalinkEvents(lavalink) {
             : null;
         if (channel) {
             const embed = createEmbed({
-                color: Colors.DRAGON_BLOOD,
+                color: Colors.ERROR,
                 title: 'Playback Error',
                 description: `Could not play **${track?.info?.title ?? 'track'}**.\n\`${msg}\``,
             });

@@ -1,8 +1,21 @@
 @echo off
 setlocal
+
+rem Sobe o NerdBot no Windows. Em Linux e macOS, use ./start.sh
+rem
+rem Onde o Lavalink esta instalado. Sobreponha antes de chamar o script:
+rem     set LAVALINK_HOME=D:\Lavalink && start.bat
+if "%LAVALINK_HOME%"=="" set "LAVALINK_HOME=C:\Lavalink"
+
 cd /d "%~dp0"
 
-echo Starting Red Dragon Bot...
+echo Starting NerdBot...
+
+if not exist "%~dp0.env" (
+    echo [ERROR] .env not found. Copy .env.example to .env and fill it in.
+    pause
+    exit /b 1
+)
 
 if not exist "%~dp0node_modules\discord.js" (
     echo Installing Node.js dependencies...
@@ -18,16 +31,17 @@ if not exist "%~dp0node_modules\discord.js" (
     )
 )
 
-if not exist "C:\Lavalink\Lavalink.jar" (
-    echo [ERROR] C:\Lavalink\Lavalink.jar not found.
-    echo [ERROR] Place Lavalink.jar in C:\Lavalink and try again.
+if not exist "%LAVALINK_HOME%\Lavalink.jar" (
+    echo [ERROR] Lavalink.jar not found in %LAVALINK_HOME%.
+    echo [ERROR] Put Lavalink.jar there, set LAVALINK_HOME, or use Docker:
+    echo [ERROR]     docker compose up -d
     pause
     exit /b 1
 )
 
-if not exist "C:\Lavalink\plugins\youtube-plugin-1.18.0.jar" (
-    echo [WARN] Plugin not found at C:\Lavalink\plugins\youtube-plugin-1.18.0.jar
-    echo [WARN] Create C:\Lavalink\plugins\ and place youtube-plugin-1.18.0.jar there.
+if not exist "%LAVALINK_HOME%\plugins\youtube-plugin-1.18.0.jar" (
+    echo [WARN] Plugin not found at %LAVALINK_HOME%\plugins\youtube-plugin-1.18.0.jar
+    echo [WARN] Create the plugins folder and place youtube-plugin-1.18.0.jar there.
 )
 
 for /f "tokens=5" %%P in ('netstat -ano ^| findstr ":2333" ^| findstr "LISTENING"') do (
@@ -42,15 +56,15 @@ if not exist "%~dp0lavalink\application.yml" (
 )
 
 echo Syncing Lavalink configuration...
-copy /Y "%~dp0lavalink\application.yml" "C:\Lavalink\application.yml" > nul
+copy /Y "%~dp0lavalink\application.yml" "%LAVALINK_HOME%\application.yml" > nul
 if errorlevel 1 (
     echo [ERROR] Failed to sync Lavalink configuration.
     pause
     exit /b 1
 )
 
-echo Starting Lavalink in C:\Lavalink...
-start "Lavalink" /D "C:\Lavalink" java -jar Lavalink.jar
+echo Starting Lavalink in %LAVALINK_HOME%...
+start "Lavalink" /D "%LAVALINK_HOME%" java -jar Lavalink.jar
 
 echo Waiting for Lavalink to start (15s)...
 ping -n 16 127.0.0.1 > nul
