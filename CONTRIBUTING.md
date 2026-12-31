@@ -5,8 +5,8 @@ Thanks for the interest. The project is small and the bar is low.
 ## Running it locally
 
 ```bash
-git clone https://github.com/mariathdev/NerdBot.git
-cd NerdBot
+git clone https://github.com/mariathdev/WaguriBot.git
+cd WaguriBot
 npm install
 cp .env.example .env    # fill in DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
 docker compose up -d    # Lavalink, if you're touching music

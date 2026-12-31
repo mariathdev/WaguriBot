@@ -130,8 +130,8 @@ You need your own Discord application — it's free, at
 [discord.com/developers](https://discord.com/developers/applications).
 
 ```bash
-git clone https://github.com/mariathdev/NerdBot.git
-cd NerdBot
+git clone https://github.com/mariathdev/WaguriBot.git
+cd WaguriBot
 npm install
 cp .env.example .env     # fill in DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
 ```
