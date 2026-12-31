@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-rem Starts NerdBot on Windows. On Linux and macOS, use ./start.sh
+rem Starts Waguri Bot on Windows. On Linux and macOS, use ./start.sh
 rem
 rem Where Lavalink is installed. Override it before calling the script:
 rem     set LAVALINK_HOME=D:\Lavalink && start.bat
@@ -9,7 +9,7 @@ if "%LAVALINK_HOME%"=="" set "LAVALINK_HOME=C:\Lavalink"
 
 cd /d "%~dp0"
 
-echo Starting NerdBot...
+echo Starting Waguri Bot...
 
 if not exist "%~dp0.env" (
     echo [ERROR] .env not found. Copy .env.example to .env and fill it in.

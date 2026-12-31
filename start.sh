@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Starts NerdBot on Linux and macOS. The equivalent of start.bat on Windows.
+# Starts Waguri Bot on Linux and macOS. The equivalent of start.bat on Windows.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "Starting ${BRAND_NAME:-NerdBot}..."
+echo "Starting ${BRAND_NAME:-Waguri Bot}..."
 
 if [ ! -f .env ]; then
     echo "[ERROR] .env not found. Copy .env.example to .env and fill it in."

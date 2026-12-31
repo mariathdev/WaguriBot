@@ -2,7 +2,7 @@ import { env } from '../config/environment.js';
 import { NOME } from '../config/brand.js';
 import { logger } from './logger.js';
 
-/** A marca vira um identificador estável para a API: "NerdBot" -> "nerdbot". */
+/** A marca vira um identificador estável para a API: "Waguri Bot" -> "waguri-bot". */
 const CUSTOMER_ID = NOME.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bot';
 
 export async function fetchGif(query) {

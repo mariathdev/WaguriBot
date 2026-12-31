@@ -1,5 +1,5 @@
 /**
- * NerdBot's quality gate. Runs offline, with no token and no network.
+ * Waguri Bot's quality gate. Runs offline, with no token and no network.
  *
  *   1. syntax of every JavaScript file in src/ and scripts/
  *   2. the brand: valid colors and existing images

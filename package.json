@@ -1,5 +1,5 @@
 {
-  "name": "nerdbot",
+  "name": "waguri-bot",
   "version": "2.0.0",
   "description": "Waguri Bot -- white-label Discord bot: music, RPG dice and server utilities",
   "main": "src/index.js",

@@ -1,97 +1,70 @@
-<div align="center">
+<h1 align="center">
+  <img src="docs/images/banner.svg" width="100%" alt="Waguri Bot">
+</h1>
 
-<img src="docs/brand/banner.svg" alt="Waguri Bot: Discord bot for music, RPG dice and utilities" width="100%">
+<p align="center"><strong>Music, dice and turn order for Discord game nights.</strong></p>
 
-A Discord bot that plays music, rolls RPG dice and answers for your server.
-The entire brand — name, colors, logo — comes out of a single file.
+<p align="center">
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#appearance">Appearance</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#development">Development</a>
+</p>
 
-[![License](https://img.shields.io/badge/license-MIT-1C1C1C)](LICENSE) ![Node](https://img.shields.io/badge/Node-18%2B-5F5F63) ![Stack](https://img.shields.io/badge/discord.js%20v14-Lavalink%20v4-2E1065) ![Commands](https://img.shields.io/badge/commands-13-1E0F45)
+Join a voice channel, queue a track with `/play` and open the encounter with `/initiative`.
+Players can roll `2d6+3` without leaving the conversation. Use `/help` to see the commands loaded on your server.
 
-[Swap the brand](#swap-the-brand) · [Commands](#commands) · [Run it](#run-it) · [Under the hood](#under-the-hood) · [License](#license)
+[![Music, tabletop and utility commands returned by the local help handler](docs/screenshots/example.png)](docs/screenshots/example.png)
 
-</div>
+<sub>Local rendering of the help response. Discord controls the final layout.</sub>
 
----
+## Getting started
 
-[![Waguri Bot help commands](docs/screenshots/example.png)](docs/screenshots/example.png)
+| You need | Where to start |
+| --- | --- |
+| Node.js 18+ | Install dependencies with npm. |
+| A Discord application | [Create an application](https://discord.com/developers/applications) and invite the bot to your server. |
+| Audio playback | Run Lavalink v4 with Docker Compose or Java. |
 
-A selection from the local `/help` response. The list reflects the commands registered on the server.
+```sh
+git clone https://github.com/mariathdev/WaguriBot.git
+cd WaguriBot
+npm ci
+cp .env.example .env
+```
 
-## What it is
+Set `DISCORD_TOKEN`, `DISCORD_CLIENT_ID` and `DISCORD_GUILD_ID` in `.env`.
+For music, configure the Lavalink connection and start the service with `docker compose up -d`.
 
-A Discord bot in Node.js, built on **discord.js v14** and **Lavalink v4**, that
-does three things: plays music (YouTube, SoundCloud, Spotify), rolls RPG dice in
-tabletop notation (`2d6+3`, advantage, initiative) and reports latency and
-server state.
+```sh
+npm run deploy
+npm start
+```
 
-What sets it apart from any other music bot is that it was built to be
-**handed to different clients**. Changing the visual identity doesn't mean
-hunting for strings inside commands: it's one file, or not even that — just
-variables in `.env`.
+Run `/ping` in the server to check latency. Restarting the bot clears the queue and open initiative sessions.
 
----
+<details>
+<summary>Startup scripts and manual Lavalink setup</summary>
 
-## Swap the brand
+`./start.sh` on Linux or macOS and `start.bat` on Windows handle startup.
 
-The same installation serves different brands. No fork per client.
+### Without Docker
+
+Download [Lavalink v4](https://github.com/lavalink-devs/Lavalink/releases) and
+the YouTube plugin. On Windows, `start.bat` looks in `C:\Lavalink`; point it
+elsewhere with `set LAVALINK_HOME=D:\Lavalink`. On any system:
 
 ```bash
-# .env — and that's all
-BRAND_NAME=ACME Bot
-BRAND_URL=https://acme.com
-BRAND_COLOR=#B8860B
+java -jar Lavalink.jar
 ```
 
-```
-without .env                    with the .env above
-──────────────────              ──────────────────
-Waguri Bot                         ACME Bot
-#1C1C1C  (Waguri ink)   #B8860B  (ACME gold)
-```
+Lavalink listens only on `127.0.0.1` under Compose: it should never be exposed
+to the internet.
 
-What changes: the color and footer of **every** embed, the `/help` and
-`/status` titles, the `/roll` header and the identifier sent to the GIF API.
-
-### The four colors
-
-`BRAND` is the identity and carries most of the replies. The other three are
-semantic — they keep their meaning under any brand, which is why they rarely
-change from client to client.
-
-| Token | Default | Where it shows up |
-|---|---|---|
-| `BRAND_COLOR` | `#1C1C1C` | Ordinary replies: queue, help, rolls, initiative |
-| `BRAND_COLOR_SUCCESS` | `#22C55E` | Now playing, session ended, `/status` |
-| `BRAND_COLOR_WARNING` | `#F59E0B` | Warnings: no active session, nothing queued |
-| `BRAND_COLOR_ERROR` | `#EF4444` | Command and playback failures |
-
-An invalid color doesn't take the bot down: it warns in the log and falls back
-to the default.
-
-### The logo
-
-Replace the two files, keeping the names — or point somewhere else with
-`BRAND_LOGO` and `BRAND_BANNER`.
-
-| File | What for |
-|---|---|
-| `assets/logo.webp` | The mark, used as the embed thumbnail |
-| `assets/banner.webp` | The wide artwork in this README |
-
-The vector sources live in [`docs/brand/`](docs/brand). `npm run check` fails
-if a referenced file doesn't exist.
-
-> **Rather edit than configure?** [`src/config/brand.js`](src/config/brand.js)
-> is the first file a fork opens: it names and colors the entire product, and
-> carries the step-by-step at the top. Once you've swapped it,
-> `grep -ri "Waguri Bot" src/` should only find that file.
-
----
+</details>
 
 ## Commands
-
-Every one of them exists as a slash command (`/play`) and as a prefix command
-(`!play`).
 
 ### Music
 
@@ -122,102 +95,35 @@ Crits and critical failures get a GIF, if `GIF_API_KEY` is configured.
 | `/status` | Uptime, memory and state |
 | `/help` | Lists everything, assembled from the loaded commands |
 
----
+## Appearance
 
-## Run it
+Set the display name and accent in `.env` and restart the bot. Quote hex values so dotenv keeps the leading hash.
 
-You need your own Discord application — it's free, at
-[discord.com/developers](https://discord.com/developers/applications).
-
-```bash
-git clone https://github.com/mariathdev/WaguriBot.git
-cd WaguriBot
-npm install
-cp .env.example .env     # fill in DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
+```dotenv
+BRAND_NAME="Table Seven"
+BRAND_COLOR="#505055"
 ```
 
-### With Docker (Linux, macOS, Windows)
+<details>
+<summary>Color defaults and artwork</summary>
 
-Lavalink comes up in a container, with no Java to install and no `.jar` to
-download.
+| Token | Default | Where it shows up |
+|---|---|---|
+| `BRAND_COLOR` | `#1C1C1C` | Ordinary replies: queue, help, rolls, initiative, status |
+| `BRAND_COLOR_SUCCESS` | `#22C55E` | Now playing, session ended |
+| `BRAND_COLOR_WARNING` | `#F59E0B` | Warnings: no active session, nothing queued |
+| `BRAND_COLOR_ERROR` | `#EF4444` | Command and playback failures |
 
-```bash
-docker compose up -d     # Lavalink on 127.0.0.1:2333
-npm run deploy           # registers the commands on your server
-npm start
-```
+An invalid color doesn't take the bot down: it warns in the log and falls back
+to the default.
 
-Or in one go, which also installs dependencies and waits for Lavalink to become
-healthy:
+[Brand settings](src/config/brand.js) define the default name, palette and artwork.
+`BRAND_LOGO` and `BRAND_BANNER` point to local assets checked by the validation script.
+The README uses [its own banner](docs/images/banner.svg).
 
-```bash
-./start.sh               # Linux and macOS
-start.bat                # Windows
-```
-
-### Without Docker
-
-Download [Lavalink v4](https://github.com/lavalink-devs/Lavalink/releases) and
-the YouTube plugin. On Windows, `start.bat` looks in `C:\Lavalink`; point it
-elsewhere with `set LAVALINK_HOME=D:\Lavalink`. On any system:
-
-```bash
-java -jar Lavalink.jar
-```
-
-Lavalink listens only on `127.0.0.1` under Compose: it should never be exposed
-to the internet.
-
-### Validate
-
-```bash
-npm run check
-```
-
-Three gates, all offline and token-free: syntax across all of `src/`, the brand
-(valid colors, images present) and a sweep that **fails the build** if there's a
-credential in a tracked file. It's the same command CI runs.
-
----
-
-## Under the hood
-
-```
-src/
-  config/
-    brand.js        the brand: name, colors, files. What a fork edits
-    constants.js    dice and queue limits; re-exports the brand colors
-    environment.js  reads and validates .env, reporting what stayed off
-  commands/         one file per command, loaded by scanning the folder
-  events/           Discord handlers: interaction, message, voice, error
-  handlers/         discover and register commands and events
-  music/            Lavalink, the queue and Spotify link resolution
-  dice/             initiative session and roll presentation
-  utils/            embeds, logging, dice parser, GIFs
-lavalink/           application.yml, mounted into the container
-docs/brand/         the brand vectors
-```
-
-A new command is a new file in `src/commands/`: the `commandHandler` scans the
-folder and registers whatever it finds, and `/help` builds itself from what was
-loaded. There's no central list to keep updated.
-
-### Decisions worth recording
-
-| Decision | Why |
-|---|---|
-| **The brand in one file, overridden by the environment** | The file serves the fork; the environment serves operations. With both layers, the same image serves different clients without a rebuild — and without anyone editing a command to change a color. |
-| **Semantic colors, not decorative ones** | `SUCCESS`/`WARNING`/`ERROR` mean the same thing under any brand. Only `BRAND` changes per client, so rebranding means supplying one color, not four. |
-| **Lavalink via Docker** | The previous version required Java and a `.jar` in `C:\Lavalink`: it didn't run outside Windows. Compose pins the version and the plugin, and binds the port to `127.0.0.1`. |
-| **Secret sweep in `check`** | The repository is public. A check that only runs during human review fails the first time someone is in a hurry; this one fails CI. |
-| **The GIF key is masked in the log** | Klipy's API takes the key in the URL path. Without the masking, a network failure would print it in full to the log. |
-
----
+</details>
 
 ## Configuration
-
-No `.env` ever enters the repository; `.env.example` is the template, with every
-variable empty and commented.
 
 | Group | Required | Without it |
 |---|---|---|
@@ -229,39 +135,17 @@ variable empty and commented.
 
 On startup, the bot says in the log what stayed off and why.
 
----
+## Development
 
-## Known gaps
+Run `npm run check` for syntax, brand assets and tracked credentials. Run `node --test` to check command discovery and help output offline.
 
-- **No automated tests.** `npm run check` validates syntax, brand and secrets,
-  but there's no unit test for the dice parser — which is the part with real
-  rules (`4d6kh3`, advantage, exploding dice) and the one that would most
-  deserve one.
-- **The queue lives in memory.** Restarting the bot empties the queue and ends
-  any open initiative sessions.
-- **A single Lavalink node.** There's no failover: if the node goes down, the
-  music stops until `healthCheck` reconnects.
-- **`start.bat` doesn't download Lavalink.** It checks and warns; anyone not
-  using Docker downloads the `.jar` and the plugin by hand.
-
----
+[The loader](src/handlers/commandHandler.js) discovers files in [src/commands](src/commands).
+Each command exports `data` and `execute`. New commands appear under Utilities until assigned a group.
+Run `npm run deploy` again when the slash command definitions change.
 
 ## License
 
-**MIT.** See [LICENSE](LICENSE). Use it, modify it, redistribute it, including
-commercially — including with your brand in place of ours, which is exactly what
-the project was built to allow.
+The code is available under the [MIT license](LICENSE). The Waguri name and artwork belong to Waguri.
+Use your own identity when distributing a branded version.
 
-The **Waguri** identity (name, symbol and colors) belongs to Waguri: it
-ships as the default so the bot has a face when cloned, not so it can be used as
-if it were yours. Swap it out — it's one command.
-
----
-
-<div align="center">
-
-<img src="docs/brand/logo.png" alt="" width="42">
-
-Desenvolvido por [waguri.dev](https://waguri.dev/)
-
-</div>
+<p align="center"><sub>Desenvolvido por <a href="https://waguri.dev/">waguri.dev</a></sub></p>
