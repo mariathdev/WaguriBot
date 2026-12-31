@@ -1,17 +1,21 @@
 <div align="center">
 
-<img src="docs/brand/banner.svg" alt="NerdBot: Discord bot for music, RPG dice and utilities" width="100%">
+<img src="docs/brand/banner.svg" alt="Waguri Bot: Discord bot for music, RPG dice and utilities" width="100%">
 
 A Discord bot that plays music, rolls RPG dice and answers for your server.
 The entire brand — name, colors, logo — comes out of a single file.
 
-[![License](https://img.shields.io/badge/license-MIT-7C3AED)](LICENSE) ![Node](https://img.shields.io/badge/Node-18%2B-A855F7) ![Stack](https://img.shields.io/badge/discord.js%20v14-Lavalink%20v4-2E1065) ![Commands](https://img.shields.io/badge/commands-13-1E0F45)
+[![License](https://img.shields.io/badge/license-MIT-1C1C1C)](LICENSE) ![Node](https://img.shields.io/badge/Node-18%2B-5F5F63) ![Stack](https://img.shields.io/badge/discord.js%20v14-Lavalink%20v4-2E1065) ![Commands](https://img.shields.io/badge/commands-13-1E0F45)
 
 [Swap the brand](#swap-the-brand) · [Commands](#commands) · [Run it](#run-it) · [Under the hood](#under-the-hood) · [License](#license)
 
 </div>
 
 ---
+
+[![Waguri Bot help commands](docs/screenshots/example.png)](docs/screenshots/example.png)
+
+A selection from the local `/help` response. The list reflects the commands registered on the server.
 
 ## What it is
 
@@ -41,8 +45,8 @@ BRAND_COLOR=#B8860B
 ```
 without .env                    with the .env above
 ──────────────────              ──────────────────
-NerdBot                         ACME Bot
-#7C3AED  (NerdResolve violet)   #B8860B  (ACME gold)
+Waguri Bot                         ACME Bot
+#1C1C1C  (Waguri ink)   #B8860B  (ACME gold)
 ```
 
 What changes: the color and footer of **every** embed, the `/help` and
@@ -56,7 +60,7 @@ change from client to client.
 
 | Token | Default | Where it shows up |
 |---|---|---|
-| `BRAND_COLOR` | `#7C3AED` | Ordinary replies: queue, help, rolls, initiative |
+| `BRAND_COLOR` | `#1C1C1C` | Ordinary replies: queue, help, rolls, initiative |
 | `BRAND_COLOR_SUCCESS` | `#22C55E` | Now playing, session ended, `/status` |
 | `BRAND_COLOR_WARNING` | `#F59E0B` | Warnings: no active session, nothing queued |
 | `BRAND_COLOR_ERROR` | `#EF4444` | Command and playback failures |
@@ -80,7 +84,7 @@ if a referenced file doesn't exist.
 > **Rather edit than configure?** [`src/config/brand.js`](src/config/brand.js)
 > is the first file a fork opens: it names and colors the entire product, and
 > carries the step-by-step at the top. Once you've swapped it,
-> `grep -ri nerdbot src/` should only find that file.
+> `grep -ri "Waguri Bot" src/` should only find that file.
 
 ---
 
@@ -126,7 +130,7 @@ You need your own Discord application — it's free, at
 [discord.com/developers](https://discord.com/developers/applications).
 
 ```bash
-git clone https://github.com/nerdresolve/NerdBot.git
+git clone https://github.com/mariathdev/NerdBot.git
 cd NerdBot
 npm install
 cp .env.example .env     # fill in DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
@@ -218,7 +222,7 @@ variable empty and commented.
 | Group | Required | Without it |
 |---|---|---|
 | `DISCORD_*` | **Yes** | The bot doesn't start |
-| `BRAND_*` | No | Uses the NerdResolve identity |
+| `BRAND_*` | No | Uses the Waguri identity |
 | `LAVALINK_*` | For music | The music commands stay off, everything else works |
 | `SPOTIFY_*` | No | Spotify links don't resolve; YouTube and SoundCloud carry on |
 | `GIF_API_KEY` | No | `/roll` replies without a GIF |
@@ -248,7 +252,7 @@ On startup, the bot says in the log what stayed off and why.
 commercially — including with your brand in place of ours, which is exactly what
 the project was built to allow.
 
-The **NerdResolve** identity (name, glasses, violet) belongs to NerdResolve: it
+The **Waguri** identity (name, symbol and colors) belongs to Waguri: it
 ships as the default so the bot has a face when cloned, not so it can be used as
 if it were yours. Swap it out — it's one command.
 
@@ -258,6 +262,6 @@ if it were yours. Swap it out — it's one command.
 
 <img src="docs/brand/logo.png" alt="" width="42">
 
-**NerdBot**, built by [NerdResolve](https://nerdresolve.com)
+Desenvolvido por [waguri.dev](https://waguri.dev/)
 
 </div>

@@ -17,7 +17,7 @@ export async function execute(interaction) {
 
     const embed = createEmbed({
         title: `${Bot.FOOTER_TEXT} -- Commands`,
-        description: 'Available slash commands in this server.',
+        description: 'Available slash commands in this server.\n\nDesenvolvido por [waguri.dev](https://waguri.dev/)',
         color: Colors.BRAND,
         fields,
     });

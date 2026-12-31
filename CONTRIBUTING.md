@@ -5,7 +5,7 @@ Thanks for the interest. The project is small and the bar is low.
 ## Running it locally
 
 ```bash
-git clone https://github.com/nerdresolve/NerdBot.git
+git clone https://github.com/mariathdev/NerdBot.git
 cd NerdBot
 npm install
 cp .env.example .env    # fill in DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_GUILD_ID
@@ -33,7 +33,7 @@ the same command, so what passes here passes there.
   there: `Add pagination to queue command`.
 - **No credentials**, not in an example, not in a test, not in a screenshot.
 - **A new brand goes through `src/config/brand.js`.** If you had to write
-  "NerdBot" inside a command, there's probably a better way — the goal is for a
+  "Waguri Bot" inside a command, there's probably a better way — the goal is for a
   fork to change the brand in a single file.
 
 ## Style

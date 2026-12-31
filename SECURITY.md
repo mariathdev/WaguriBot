@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Write to **contact@nerdresolve.com**. Don't open a public issue for a security
+Write to **contato@waguri.dev**. Don't open a public issue for a security
 flaw: the issue is visible to everyone before a fix exists.
 
 Tell us what you can about what happened, how to reproduce it and what the

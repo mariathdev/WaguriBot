@@ -28,10 +28,10 @@
  * 3. `npm run check` — validates that the colors are valid hexadecimal and
  *    that the referenced files exist.
  *
- * After that, `grep -ri nerdresolve src/` should only find this file.
+ * After that, `grep -ri "Waguri Bot" src/` should only find this file.
  */
 
-/** Reads a color from the environment, accepting `#7C3AED` or `7C3AED`. */
+/** Reads a color from the environment, accepting `#1C1C1C` or `1C1C1C`. */
 function corDoAmbiente(chave, padrao) {
     const bruto = process.env[chave]?.trim();
     if (!bruto) return padrao;
@@ -45,10 +45,10 @@ function corDoAmbiente(chave, padrao) {
 }
 
 /** The bot's name. Shows up in every embed footer and in /help. */
-export const NOME = process.env.BRAND_NAME?.trim() || 'NerdBot';
+export const NOME = process.env.BRAND_NAME?.trim() || 'Waguri Bot';
 
 /** The project's address. Used in /help and /status. */
-export const SITE = process.env.BRAND_URL?.trim() || 'https://nerdresolve.com';
+export const SITE = process.env.BRAND_URL?.trim() || 'https://waguri.dev';
 
 /**
  * The four embed colors, in hexadecimal.
@@ -58,8 +58,8 @@ export const SITE = process.env.BRAND_URL?.trim() || 'https://nerdresolve.com';
  * brand, which is why only `BRAND` usually changes from client to client.
  */
 export const CORES = Object.freeze({
-    /** NerdResolve violet (--violet-500). The default identity. */
-    BRAND:   corDoAmbiente('BRAND_COLOR', 0x7C3AED),
+    /** Waguri ink. The default identity. */
+    BRAND:   corDoAmbiente('BRAND_COLOR', 0x1C1C1C),
     /** Confirmation green. */
     SUCCESS: corDoAmbiente('BRAND_COLOR_SUCCESS', 0x22C55E),
     /** Attention amber. */
