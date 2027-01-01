@@ -2,39 +2,31 @@
   <img src="docs/images/banner.svg" width="100%" alt="Waguri Bot">
 </h1>
 
-<p align="center"><strong>Music, dice and turn order for Discord game nights.</strong></p>
-
+<p align="center"><strong>Música, dados e ordem dos turnos para jogar RPG no Discord.</strong></p>
 <p align="center">
-  <a href="#getting-started">Getting started</a> ·
-  <a href="#commands">Commands</a> ·
-  <a href="#appearance">Appearance</a> ·
-  <a href="#configuration">Configuration</a> ·
-  <a href="#development">Development</a>
+  <a href="#como-executar">Instalação</a> ·
+  <a href="#comandos">Comandos</a> ·
+  <a href="#aparência">Aparência</a> ·
+  <a href="#configuração">Configuração</a> ·
+  <a href="#desenvolvimento">Desenvolvimento</a>
 </p>
 
-Join a voice channel, queue a track with `/play` and open the encounter with `/initiative`.
-Players can roll `2d6+3` without leaving the conversation. Use `/help` to see the commands loaded on your server.
+Entre no canal de voz, escolha uma música com `/play` e abra a rodada com `/initiative`. Cada pessoa pode rolar `2d6+3` sem sair da conversa. O comando `/help` mostra o que está disponível no servidor.
 
-[![Music, tabletop and utility commands returned by the local help handler](docs/screenshots/example.png)](docs/screenshots/example.png)
+[![Comandos de música, RPG e utilidades na resposta de ajuda](docs/screenshots/example.png)](docs/screenshots/example.png)
 
-<sub>Local rendering of the help response. Discord controls the final layout.</sub>
+<sub>Prévia local da resposta de ajuda. A apresentação final depende do Discord.</sub>
 
 <details>
-<summary>Follow a turn</summary>
+<summary>Como o bot acompanha uma rodada</summary>
 
-Start with the Discord command and follow the session as the group advances through the initiative order.
-
-[Initiative command](src/commands/dice/initiative.js) · [Session state](src/dice/initiativeSession.js)
+O [comando de iniciativa](src/commands/dice/initiative.js) inicia a rodada. O [estado da sessão](src/dice/initiativeSession.js) registra a ordem e acompanha a vez de cada participante.
 
 </details>
 
-## Getting started
+## Como executar
 
-| You need | Where to start |
-| --- | --- |
-| Node.js 18+ | Install dependencies with npm. |
-| A Discord application | [Create an application](https://discord.com/developers/applications) and invite the bot to your server. |
-| Audio playback | Run Lavalink v4 with Docker Compose or Java. |
+Use Node.js 18 ou superior e npm. [Crie um aplicativo no Discord](https://discord.com/developers/applications) e convide o bot para o servidor. Para tocar música, prepare o Lavalink v4 com Docker Compose ou Java.
 
 ```sh
 git clone https://github.com/mariathdev/WaguriBot.git
@@ -43,118 +35,96 @@ npm ci
 cp .env.example .env
 ```
 
-Set `DISCORD_TOKEN`, `DISCORD_CLIENT_ID` and `DISCORD_GUILD_ID` in `.env`.
-For music, configure the Lavalink connection and start the service with `docker compose up -d`.
+Preencha `DISCORD_TOKEN`, `DISCORD_CLIENT_ID` e `DISCORD_GUILD_ID` no arquivo `.env`. Para usar áudio, configure também a conexão com o Lavalink e inicie o serviço com `docker compose up -d`.
 
 ```sh
 npm run deploy
 npm start
 ```
 
-Run `/ping` in the server to check latency. Restarting the bot clears the queue and open initiative sessions.
+Envie `/ping` no servidor para conferir a latência. Reiniciar o bot limpa a fila e encerra as sessões de iniciativa.
 
 <details>
-<summary>Startup scripts and manual Lavalink setup</summary>
+<summary>Inicialização e instalação manual do Lavalink</summary>
 
-`./start.sh` on Linux or macOS and `start.bat` on Windows handle startup.
+Use `./start.sh` no Linux ou macOS e `start.bat` no Windows. Para iniciar sem Docker, baixe o [Lavalink v4](https://github.com/lavalink-devs/Lavalink/releases) e o plugin do YouTube.
 
-### Without Docker
+No Windows o script procura o serviço em `C:\Lavalink`. Para alterar esse caminho, use `set LAVALINK_HOME=D:\Lavalink`. Em qualquer sistema, execute na pasta do serviço.
 
-Download [Lavalink v4](https://github.com/lavalink-devs/Lavalink/releases) and
-the YouTube plugin. On Windows, `start.bat` looks in `C:\Lavalink`; point it
-elsewhere with `set LAVALINK_HOME=D:\Lavalink`. On any system:
-
-```bash
+```sh
 java -jar Lavalink.jar
 ```
 
-Lavalink listens only on `127.0.0.1` under Compose: it should never be exposed
-to the internet.
+No Compose, o Lavalink escuta em `127.0.0.1`. Mantenha esse serviço fora da internet pública.
 
 </details>
 
-## Commands
+## Comandos
 
-### Music
+| Música | Ação |
+| --- | --- |
+| `/play` | Toca ou coloca na fila uma faixa do YouTube, SoundCloud ou Spotify |
+| `/pause` · `/resume` | Pausa e retoma a reprodução |
+| `/skip` | Pula a faixa atual |
+| `/stop` | Para a reprodução e limpa a fila |
+| `/queue` | Exibe dez faixas por página |
+| `/disconnect` | Sai do canal de voz |
 
-| Command | What it does |
-|---|---|
-| `/play` | Plays or queues a track from YouTube, SoundCloud or Spotify |
-| `/pause` · `/resume` | Pauses and resumes |
-| `/skip` | Skips the current track |
-| `/stop` | Stops and clears the queue |
-| `/queue` | Shows the queue, paginated 10 at a time |
-| `/disconnect` | Leaves the voice channel |
+| Mesa de RPG | Ação |
+| --- | --- |
+| `/roll` | Rola os dados com expressões como `2d6+3`, `4d6kh3` e `d20` |
+| `/initiative` | Abre a sessão ou rola sua iniciativa |
+| `/end` | Encerra a sessão e mostra a ordem dos turnos |
 
-### RPG dice
+| Servidor | Ação |
+| --- | --- |
+| `/ping` | Mede a latência |
+| `/status` | Mostra tempo de atividade, memória e estado do bot |
+| `/help` | Lista os comandos carregados |
 
-| Command | What it does |
-|---|---|
-| `/roll` | Rolls in tabletop notation: `2d6+3`, `4d6kh3`, `d20` |
-| `/initiative` | Opens an initiative session, or rolls yours |
-| `/end` | Ends the session and shows the turn order |
+## Aparência
 
-Crits and critical failures get a GIF, if `GIF_API_KEY` is configured.
-
-### Utilities
-
-| Command | What it does |
-|---|---|
-| `/ping` | Latency |
-| `/status` | Uptime, memory and state |
-| `/help` | Lists everything, assembled from the loaded commands |
-
-## Appearance
-
-Set the display name and accent in `.env` and restart the bot. Quote hex values so dotenv keeps the leading hash.
+Escolha o nome e a cor no `.env` e reinicie o bot. Use aspas para preservar o caractere `#`.
 
 ```dotenv
-BRAND_NAME="Table Seven"
+BRAND_NAME="Mesa Sete"
 BRAND_COLOR="#505055"
 ```
 
 <details>
-<summary>Color defaults and artwork</summary>
+<summary>Cores e arquivos de marca</summary>
 
-| Token | Default | Where it shows up |
-|---|---|---|
-| `BRAND_COLOR` | `#1C1C1C` | Ordinary replies: queue, help, rolls, initiative, status |
-| `BRAND_COLOR_SUCCESS` | `#22C55E` | Now playing, session ended |
-| `BRAND_COLOR_WARNING` | `#F59E0B` | Warnings: no active session, nothing queued |
-| `BRAND_COLOR_ERROR` | `#EF4444` | Command and playback failures |
+| Variável | Padrão | Uso |
+| --- | --- | --- |
+| `BRAND_COLOR` | `#1C1C1C` | Fila, ajuda, dados, iniciativa e estado |
+| `BRAND_COLOR_SUCCESS` | `#22C55E` | Música iniciada e sessão encerrada |
+| `BRAND_COLOR_WARNING` | `#F59E0B` | Fila vazia ou sessão inativa |
+| `BRAND_COLOR_ERROR` | `#EF4444` | Falhas de comando ou reprodução |
 
-An invalid color doesn't take the bot down: it warns in the log and falls back
-to the default.
-
-[Brand settings](src/config/brand.js) define the default name, palette and artwork.
-`BRAND_LOGO` and `BRAND_BANNER` point to local assets checked by the validation script.
-The README uses [its own banner](docs/images/banner.svg).
+Uma cor inválida gera um aviso e o bot usa a cor padrão. A [configuração de marca](src/config/brand.js) reúne o nome, a paleta e as imagens. `BRAND_LOGO` e `BRAND_BANNER` apontam para arquivos locais validados pelo script de verificação. O README usa um [banner próprio](docs/images/banner.svg).
 
 </details>
 
-## Configuration
+## Configuração
 
-| Group | Required | Without it |
-|---|---|---|
-| `DISCORD_*` | **Yes** | The bot doesn't start |
-| `BRAND_*` | No | Uses the Waguri identity |
-| `LAVALINK_*` | For music | The music commands stay off, everything else works |
-| `SPOTIFY_*` | No | Spotify links don't resolve; YouTube and SoundCloud carry on |
-| `GIF_API_KEY` | No | `/roll` replies without a GIF |
+| Grupo | Sem essa configuração |
+| --- | --- |
+| `DISCORD_*` | O bot não inicia |
+| `BRAND_*` | Usa a identidade da Waguri |
+| `LAVALINK_*` | Os comandos de música ficam desativados |
+| `SPOTIFY_*` | Links do Spotify ficam indisponíveis. YouTube e SoundCloud continuam funcionando |
+| `GIF_API_KEY` | Acertos e falhas críticas aparecem sem GIF |
 
-On startup, the bot says in the log what stayed off and why.
+O registro de inicialização mostra quais funções ficaram inativas e por quê.
 
-## Development
+## Desenvolvimento
 
-Run `npm run check` for syntax, brand assets and tracked credentials. Run `node --test` to check command discovery and help output offline.
+Rode `npm run check` para verificar sintaxe, imagens da marca e credenciais versionadas. Use `node --test` para testar o carregamento dos comandos e a ajuda sem conexão ao Discord.
 
-[The loader](src/handlers/commandHandler.js) discovers files in [src/commands](src/commands).
-Each command exports `data` and `execute`. New commands appear under Utilities until assigned a group.
-Run `npm run deploy` again when the slash command definitions change.
+O [carregador](src/handlers/commandHandler.js) procura arquivos em [src/commands](src/commands). Cada comando exporta `data` e `execute`. Comandos novos entram em utilidades até receberem um grupo. Rode `npm run deploy` de novo quando as definições mudarem.
 
-## License
+## Licença
 
-The code is available under the [MIT license](LICENSE). The Waguri name and artwork belong to Waguri.
-Use your own identity when distributing a branded version.
+O código segue a [licença MIT](LICENSE). O nome e a identidade visual pertencem à Waguri. Ao distribuir sua versão, use uma identidade própria.
 
 <p align="center"><a href="https://waguri.dev/"><img src="docs/brand/waguri-mark.svg" alt="" width="17" height="19"></a> &nbsp;<sub>Desenvolvido por <a href="https://waguri.dev/">Waguri.dev</a></sub></p>
