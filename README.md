@@ -19,6 +19,15 @@ Players can roll `2d6+3` without leaving the conversation. Use `/help` to see th
 
 <sub>Local rendering of the help response. Discord controls the final layout.</sub>
 
+<details>
+<summary>Follow a turn</summary>
+
+Start with the Discord command and follow the session as the group advances through the initiative order.
+
+[Initiative command](src/commands/dice/initiative.js) · [Session state](src/dice/initiativeSession.js)
+
+</details>
+
 ## Getting started
 
 | You need | Where to start |
@@ -148,4 +157,4 @@ Run `npm run deploy` again when the slash command definitions change.
 The code is available under the [MIT license](LICENSE). The Waguri name and artwork belong to Waguri.
 Use your own identity when distributing a branded version.
 
-<p align="center"><sub>Desenvolvido por <a href="https://waguri.dev/">waguri.dev</a></sub></p>
+<p align="center"><a href="https://waguri.dev/"><img src="docs/brand/waguri-mark.svg" alt="" width="17" height="19"></a> &nbsp;<sub>Desenvolvido por <a href="https://waguri.dev/">Waguri.dev</a></sub></p>
